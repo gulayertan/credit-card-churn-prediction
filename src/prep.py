@@ -48,18 +48,39 @@ def clean(df):
 
 
 def add_features(df):
-    """Section 5: derived features. We will fill this in together."""
+    """Section 5: derived features.
+
+    Every new column is computed from the same row only (no statistics from
+    other rows), so it is safe to do this before the train/test split.
+    """
     df = df.copy()
+
+    # 1 if the customer carries a revolving balance (uses the card for credit)
+    df["Has_Revolving_Bal"] = (df["Total_Revolving_Bal"] > 0).astype(int)
+
+    # 1 if the customer holds at most 2 products at the bank
+    df["Few_Products"] = (df["Total_Relationship_Count"] <= 2).astype(int)
+
+    # Inactive AND frequently contacting the bank -> combined warning signal
+    df["Inactive_x_Contacts"] = df["Months_Inactive_12_mon"] * df["Contacts_Count_12_mon"]
+
+    # Avg_Open_To_Buy is exactly Credit_Limit - Total_Revolving_Bal (Section 3.4)
+    df = df.drop(columns=["Avg_Open_To_Buy"])
     return df
 
 
-def load_and_split():
+def load_and_split(with_features=True):
     """Load, clean and split. The test set is split off here, at the very start,
     and must only be used once, at the very end (final model).
 
+    with_features=False returns the columns before Section 5 (used in Sections 2-4).
+    The split is the same either way.
+
     Returns X_train, X_test, y_train, y_test.
     """
-    df = add_features(clean(load_raw()))
+    df = clean(load_raw())
+    if with_features:
+        df = add_features(df)
     X = df.drop(columns=[TARGET])
     y = df[TARGET]
     return train_test_split(
@@ -77,5 +98,7 @@ def make_preprocessor(X):
     categorical = X.select_dtypes(exclude="number").columns.tolist()
     return ColumnTransformer([
         ("num", StandardScaler(), numeric),
-        ("cat", OneHotEncoder(handle_unknown="ignore"), categorical),
+        # drop="if_binary": Gender becomes one 0/1 column instead of two
+        # sparse_output=False: dense output, needed e.g. by GaussianNB
+        ("cat", OneHotEncoder(handle_unknown="ignore", drop="if_binary", sparse_output=False), categorical),
     ])
