@@ -41,7 +41,9 @@ def clean(df):
     df[TARGET] = (df["Attrition_Flag"] == "Attrited Customer").astype(int)
     df = df.drop(columns=["Attrition_Flag"])
 
-    df = df.drop_duplicates().reset_index(drop=True)
+    # The original row index is kept, so X_train.index still points to the
+    # matching rows of the raw file (used in the leakage check).
+    df = df.drop_duplicates()
     return df
 
 
