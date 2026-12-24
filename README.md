@@ -1,33 +1,60 @@
-# credit-card-churn-prediction
+# Credit Card Customer Churn Prediction
 
-Data Mining semester project - classification + Apriori
+Semester project for the Data Mining course: predicting which credit card customers will leave the bank, using classification models and association rule mining (Apriori).
 
-**Question:** Can we predict whether a credit card customer will leave the bank (churn), and which attributes occur together among customers who leave?
+## Team
 
-- **Dataset:** [Credit Card Customers (Kaggle)](https://www.kaggle.com/datasets/sakshigoyal7/credit-card-customers) → `data/BankChurners.csv`
-- **Target:** `Attrition_Flag` → `churn` (1 = Attrited Customer, 0 = Existing Customer)
+- **Gülay Ertan**
+- **Pelin Su Üstün**
 
-## Project structure
+## Research Question
+
+Can we predict whether a credit card customer will leave the bank (churn) from their demographic profile and account activity, and which combinations of attributes occur together among customers who leave?
+
+## Dataset
+
+- **Source:** [Credit Card Customers — Kaggle](https://www.kaggle.com/datasets/sakshigoyal7/credit-card-customers)
+- **File:** `data/BankChurners.csv` (10,127 customers, 23 columns)
+- **Target:** `Attrition_Flag`, encoded as `churn` (1 = Attrited Customer, 0 = Existing Customer)
+
+## Methodology
+
+1. Problem definition
+2. Data understanding
+3. Data cleaning
+4. Leakage check
+5. Feature preparation
+6. Hypotheses
+7. Evaluation setup (stratified train/test split, cross-validation; accuracy, F1, ROC AUC)
+8. Classification: Baseline (`DummyClassifier`), kNN / Naive Bayes, Decision Tree, Ensemble (Random Forest)
+9. Association rules: Apriori
+10. Comparison of methods and evaluation of hypotheses
+
+## Repository Structure
 
 ```
-data/                         BankChurners.csv
-src/prep.py                   Shared code: loading, cleaning, train/test split, preprocessing
-notebooks/
-  01_data_preparation.ipynb   Sections 1-6  (Gülay)
-  02_classification.ipynb     Sections 7-8  (Teammate)
-  03_apriori.ipynb            Section 9     (Gülay)
-project.ipynb                 Final: all parts merged into one notebook (at the end)
+credit-card-churn-prediction/
+├── data/
+│   └── BankChurners.csv
+├── src/
+│   └── prep.py                    # Shared loading, cleaning, train/test split and preprocessing
+├── notebooks/
+│   ├── 01_data_preparation.ipynb  # Sections 1–6
+│   ├── 02_classification.ipynb    # Sections 7–8
+│   └── 03_apriori.ipynb           # Section 9
+├── project.ipynb                  # Final merged notebook (submission)
+└── requirements.txt
 ```
 
-## Task split
+## Contributions
 
-| Who | Sections |
+| Member | Responsibilities |
 |---|---|
-| Gülay | Repo setup, 1 Problem definition, 2 Data understanding, 3 Data cleaning, 4 Leakage check, 5 Feature preparation, `src/prep.py`, 9 Apriori (bonus) |
-| Teammate | 7 Evaluation setup (CV, metrics), 8 Classification (Dummy, kNN/Naive Bayes, Decision Tree, Random Forest) |
-| Together | 6 Hypotheses (BEFORE modelling), 10 Comparison, merging + slides |
+| Gülay Ertan | Repository setup, shared preprocessing module (`src/prep.py`), problem definition, data understanding, data cleaning, leakage check, feature preparation, Apriori analysis |
+| Pelin Su Üstün | Evaluation setup, classification models, model comparison, error analysis |
+| Joint | Hypotheses, comparison of methods, final notebook and presentation |
 
-## Setup
+## Getting Started
 
 ```powershell
 git clone https://github.com/gulayertan/credit-card-churn-prediction.git
@@ -35,13 +62,13 @@ cd credit-card-churn-prediction
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+jupyter notebook
 ```
 
-## Working rules
+## Contribution Workflow
 
-1. Before you start each day: `git checkout main` → `git pull`
-2. Work on your own branch: `git checkout -b name/topic`
-3. **Only edit your own notebook.** If `src/prep.py` needs a change, tell the other person first.
-4. Commit → push → open a Pull Request on GitHub → the other person reviews → Merge.
-5. The test set (`X_test`, `y_test`) is used only once, at the very end, for the final model.
-6. Commit messages, code and notebook text are written in English.
+1. Update `main` before starting: `git checkout main` and `git pull`
+2. Create a feature branch: `git checkout -b <name>/<topic>`
+3. Edit only the notebook you are responsible for; discuss changes to `src/prep.py` beforehand.
+4. Commit, push, and open a Pull Request; the other member reviews before merging.
+5. The test set is evaluated only once, with the final model.
