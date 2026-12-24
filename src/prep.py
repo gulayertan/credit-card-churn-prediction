@@ -17,7 +17,7 @@ TARGET = "churn"
 RANDOM_STATE = 42  # fixed so every run (and every group member) gets the same split
 TEST_SIZE = 0.2
 
-# Columns that must not be used as features (details in Section 4 of 01_veri_hazirlik):
+# Columns that must not be used as features (details in Section 4 of 01_data_preparation):
 # - CLIENTNUM: a customer ID, carries no information about behaviour
 # - Naive_Bayes_Classifier_*: outputs of someone else's model that was trained
 #   on the target itself -> pure leakage

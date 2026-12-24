@@ -2,32 +2,32 @@
 
 Data Mining semester project - classification + Apriori
 
-**Soru:** Bir kredi kartı müşterisinin bankayı bırakıp bırakmayacağını (churn) tahmin edebilir miyiz, ve bırakan müşterilerde hangi özellikler birlikte görülüyor?
+**Question:** Can we predict whether a credit card customer will leave the bank (churn), and which attributes occur together among customers who leave?
 
-- **Veri seti:** [Credit Card Customers (Kaggle)](https://www.kaggle.com/datasets/sakshigoyal7/credit-card-customers) → `data/BankChurners.csv`
-- **Hedef:** `Attrition_Flag` → `churn` (1 = Attrited Customer, 0 = Existing Customer)
+- **Dataset:** [Credit Card Customers (Kaggle)](https://www.kaggle.com/datasets/sakshigoyal7/credit-card-customers) → `data/BankChurners.csv`
+- **Target:** `Attrition_Flag` → `churn` (1 = Attrited Customer, 0 = Existing Customer)
 
-## Klasör yapısı
+## Project structure
 
 ```
-data/                       BankChurners.csv (Kaggle'dan indirilir)
-src/prep.py                 Ortak kod: veri yükleme, temizlik, train/test ayrımı, ön işleme
+data/                         BankChurners.csv
+src/prep.py                   Shared code: loading, cleaning, train/test split, preprocessing
 notebooks/
-  01_veri_hazirlik.ipynb    Bölüm 1-6  (Gülay)
-  02_siniflandirma.ipynb    Bölüm 7-8  (Arkadaş)
-  03_apriori.ipynb          Bölüm 9    (Gülay)
-project.ipynb               Final: hepsi birleştirilmiş tek notebook (en sonda)
+  01_data_preparation.ipynb   Sections 1-6  (Gülay)
+  02_classification.ipynb     Sections 7-8  (Teammate)
+  03_apriori.ipynb            Section 9     (Gülay)
+project.ipynb                 Final: all parts merged into one notebook (at the end)
 ```
 
-## İş bölümü
+## Task split
 
-| Kim | Bölümler |
+| Who | Sections |
 |---|---|
-| Gülay | Repo kurulumu, 1 Problem tanımı, 2 Veri anlama, 3 Temizlik, 4 Leakage, 5 Özellik hazırlama, `src/prep.py`, 9 Apriori (bonus) |
-| Arkadaş | 7 Değerlendirme kurulumu (CV, metrikler), 8 Sınıflandırma (Dummy, kNN/Naive Bayes, Karar Ağacı, Random Forest) |
-| Birlikte | 6 Hipotezler (modellemeden ÖNCE), 10 Karşılaştırma, birleştirme + slayt |
+| Gülay | Repo setup, 1 Problem definition, 2 Data understanding, 3 Data cleaning, 4 Leakage check, 5 Feature preparation, `src/prep.py`, 9 Apriori (bonus) |
+| Teammate | 7 Evaluation setup (CV, metrics), 8 Classification (Dummy, kNN/Naive Bayes, Decision Tree, Random Forest) |
+| Together | 6 Hypotheses (BEFORE modelling), 10 Comparison, merging + slides |
 
-## Kurulum
+## Setup
 
 ```powershell
 git clone https://github.com/gulayertan/credit-card-churn-prediction.git
@@ -37,12 +37,11 @@ py -3.12 -m venv .venv
 pip install -r requirements.txt
 ```
 
-Sonra Kaggle'dan `BankChurners.csv` dosyasını indirip `data/` klasörüne koy (repoda zaten varsa gerek yok).
+## Working rules
 
-## Çalışma kuralları
-
-1. Her gün başlamadan: `git checkout main` → `git pull`
-2. Kendi dalında çalış: `git checkout -b isim/konu`
-3. **Sadece kendi notebook'unu düzenle.** `src/prep.py` değişecekse önce haber ver.
-4. Commit → push → GitHub'da Pull Request → diğer kişi bakar → Merge.
-5. Test setine (`X_test`, `y_test`) sadece en sonda, final modelde bir kez bakılır.
+1. Before you start each day: `git checkout main` → `git pull`
+2. Work on your own branch: `git checkout -b name/topic`
+3. **Only edit your own notebook.** If `src/prep.py` needs a change, tell the other person first.
+4. Commit → push → open a Pull Request on GitHub → the other person reviews → Merge.
+5. The test set (`X_test`, `y_test`) is used only once, at the very end, for the final model.
+6. Commit messages, code and notebook text are written in English.

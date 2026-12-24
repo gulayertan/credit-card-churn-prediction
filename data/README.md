@@ -1,3 +1,3 @@
-Kaggle'dan indir: https://www.kaggle.com/datasets/sakshigoyal7/credit-card-customers
+Source: https://www.kaggle.com/datasets/sakshigoyal7/credit-card-customers
 
-Zip'i aç ve `BankChurners.csv` dosyasını bu klasöre koy.
+`BankChurners.csv` is already in this folder. If it is missing, download the zip from Kaggle, extract it, and put `BankChurners.csv` here.
