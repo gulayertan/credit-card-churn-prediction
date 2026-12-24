@@ -71,8 +71,8 @@ def load_and_split():
 def make_preprocessor(X):
     """Encoding + scaling. Put this inside a Pipeline so it is fitted on the
     training folds only (never on validation or test data)."""
-    categorical = X.select_dtypes(include="object").columns.tolist()
-    numeric = X.select_dtypes(exclude="object").columns.tolist()
+    numeric = X.select_dtypes(include="number").columns.tolist()
+    categorical = X.select_dtypes(exclude="number").columns.tolist()
     return ColumnTransformer([
         ("num", StandardScaler(), numeric),
         ("cat", OneHotEncoder(handle_unknown="ignore"), categorical),
